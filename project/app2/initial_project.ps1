@@ -26,6 +26,34 @@ $env = Dotenv\Dotenv::parse(file_get_contents('.env'));
 (new Illuminate\Foundation\Bootstrap\LoadConfiguration)->bootstrap($app);
 $name = $app['config']->get('database.default');
 $db = $app['config']->get("database.connections.$name");
+if (isset($env['DB_CONNECTION']) && $env['DB_CONNECTION'] !== $name) {
+    throw new RuntimeException('DB_CONNECTION differs from .env. Check cached configuration.');
+}
+if (($db['driver'] ?? '') === 'sqlite') {
+    if (!extension_loaded('pdo_sqlite')) {
+        throw new RuntimeException('Enable pdo_sqlite in php.ini.');
+    }
+    $path = $db['database'] ?? '';
+    if (!empty($db['url']) || isset($db['read']) || isset($db['write'])
+        || !is_string($path) || $path === '' || $path === ':memory:' || str_starts_with($path, 'file:')) {
+        throw new RuntimeException('Use a persistent SQLite file path without DB_URL.');
+    }
+    if (isset($env['DB_DATABASE']) && $env['DB_DATABASE'] !== $path) {
+        throw new RuntimeException('DB_DATABASE differs from .env. Check cached configuration.');
+    }
+    if (!is_file($path)) {
+        $dir = dirname($path);
+        if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+            throw new RuntimeException("Cannot create directory: $dir");
+        }
+        $handle = fopen($path, 'xb');
+        if (!$handle) { throw new RuntimeException("Cannot create SQLite database: $path"); }
+        fclose($handle);
+        echo "SQLite database created.", PHP_EOL;
+    }
+    echo 'SQLite: ', realpath($path), PHP_EOL;
+    exit(0);
+}
 if (!in_array($db['driver'] ?? '', ['mysql', 'mariadb'], true)
     || !in_array($db['host'] ?? '', ['localhost', '127.0.0.1', '::1'], true)
     || !empty($db['url']) || !empty($db['unix_socket']) || isset($db['read']) || isset($db['write'])) {
@@ -57,7 +85,7 @@ if (!$check->fetchColumn()) {
 '@ | & $php
     if ($LASTEXITCODE -ne 0) { throw 'Database setup failed. Migrations were not started.' }
 
-    # The local project sets APP_ENV=production.
+    # Apply pending migrations without resetting tables.
     & $php artisan migrate --force --no-interaction
     if ($LASTEXITCODE -ne 0) { throw 'Laravel migration failed.' }
 } finally {
