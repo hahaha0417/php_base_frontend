@@ -1,7 +1,7 @@
 # ===========================
 # 1. BUILD STAGE
 # ===========================
-FROM php:8.2-fpm AS build
+FROM php:8.4-fpm AS build
 
 RUN apt-get update && apt-get install -y \
     git unzip zip curl libpq-dev libonig-dev libxml2-dev libzip-dev \
@@ -36,7 +36,7 @@ RUN php artisan config:clear \
 # ===========================
 # 2. RUNTIME STAGE
 # ===========================
-FROM debian:12 AS runtime
+FROM debian:13 AS runtime
 
 RUN apt-get update && apt-get install -y \
     nginx php-fpm php-mbstring php-zip php-xml php-curl php-pgsql php-mysql php-cli php-opcache \
@@ -56,4 +56,4 @@ RUN chmod -R 777 /var/www/html
 
 
 
-CMD service php8.2-fpm start && nginx -g "daemon off;"
+CMD service php8.4-fpm start && nginx -g "daemon off;"
