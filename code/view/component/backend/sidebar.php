@@ -42,6 +42,19 @@ class sidebar
 
     <!-- 第一層 -->
     <a class="nav-link menu-toggle">
+        <i class="fa-solid fa-calendar"></i>
+        <span class="text">排程</span>
+        <i class="menu-arrow fa-solid fa-chevron-right"></i>
+    </a>
+    <div class="submenu">
+        <a class="nav-link" href="/backend/schedule/base">
+            <i class="fa-solid fa-list"></i>
+            <span class="text">基本</span>
+        </a>
+    </div>
+
+    <!-- 第一層 -->
+    <a class="nav-link menu-toggle">
         <i class="fa-solid fa-box"></i>
         <span class="text">權限</span>
         <i class="menu-arrow fa-solid fa-chevron-right"></i>

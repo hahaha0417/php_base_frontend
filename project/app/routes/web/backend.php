@@ -5,6 +5,7 @@ use App\Http\Controllers\Backend\Index\Index_Controller as Backend_Index_Index_C
 use App\Http\Controllers\Backend\Table\Index_Controller as Backend_Table_Index_Controller;
 use App\Http\Controllers\Backend\Permission\Index_Controller as Backend_Permission_Index_Controller;
 use App\Http\Controllers\Backend\Backup\Base\Index_Controller as Backend_Backup_Base_Index_Controller;
+use App\Http\Controllers\Backend\Schedule\Index_Controller as Backend_Schedule_Index_Controller;
 
 
 
@@ -60,6 +61,19 @@ Route::prefix('backend/permission')
     // -----------------------------------------------------
 
 });
+
+Route::get('/backend/schedule/base', [Backend_Schedule_Index_Controller::class, 'Base']);
+Route::get('/backend/schedule/base/create', [Backend_Schedule_Index_Controller::class, 'Create']);
+Route::get('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'Commands']);
+Route::post('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'ImportCommands']);
+Route::delete('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'ClearCommands']);
+Route::post('/backend/schedule/base/check-command', [Backend_Schedule_Index_Controller::class, 'CheckCommand']);
+Route::post('/backend/schedule/base', [Backend_Schedule_Index_Controller::class, 'Save']);
+Route::get('/backend/schedule/base/{id}/edit', [Backend_Schedule_Index_Controller::class, 'Edit']);
+Route::put('/backend/schedule/base/{id}', [Backend_Schedule_Index_Controller::class, 'Save']);
+Route::delete('/backend/schedule/base/{id}', [Backend_Schedule_Index_Controller::class, 'Delete']);
+Route::post('/backend/schedule/base/{id}/unlock', [Backend_Schedule_Index_Controller::class, 'Unlock']);
+Route::post('/backend/schedule/base/{id}/enabled', [Backend_Schedule_Index_Controller::class, 'SetEnabled']);
 
 Route::prefix('backend/backup')
     ->middleware([
