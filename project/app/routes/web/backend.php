@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Table\Index_Controller as Backend_Table_Index_C
 use App\Http\Controllers\Backend\Permission\Index_Controller as Backend_Permission_Index_Controller;
 use App\Http\Controllers\Backend\Backup\Base\Index_Controller as Backend_Backup_Base_Index_Controller;
 use App\Http\Controllers\Backend\Schedule\Index_Controller as Backend_Schedule_Index_Controller;
+use App\Http\Controllers\Backend\Queue\Index_Controller as Backend_Queue_Index_Controller;
 
 
 
@@ -64,6 +65,8 @@ Route::prefix('backend/permission')
 
 Route::get('/backend/schedule/base', [Backend_Schedule_Index_Controller::class, 'Base']);
 Route::get('/backend/schedule/base/create', [Backend_Schedule_Index_Controller::class, 'Create']);
+Route::get('/backend/schedule/base/monitor', [Backend_Schedule_Index_Controller::class, 'Monitor']);
+Route::get('/backend/schedule/base/monitor/data', [Backend_Schedule_Index_Controller::class, 'MonitorData']);
 Route::get('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'Commands']);
 Route::post('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'ImportCommands']);
 Route::delete('/backend/schedule/base/commands', [Backend_Schedule_Index_Controller::class, 'ClearCommands']);
@@ -74,6 +77,13 @@ Route::put('/backend/schedule/base/{id}', [Backend_Schedule_Index_Controller::cl
 Route::delete('/backend/schedule/base/{id}', [Backend_Schedule_Index_Controller::class, 'Delete']);
 Route::post('/backend/schedule/base/{id}/unlock', [Backend_Schedule_Index_Controller::class, 'Unlock']);
 Route::post('/backend/schedule/base/{id}/enabled', [Backend_Schedule_Index_Controller::class, 'SetEnabled']);
+
+Route::get('/backend/queue/base/monitor', [Backend_Queue_Index_Controller::class, 'Monitor']);
+Route::get('/backend/queue/base/monitor/data', [Backend_Queue_Index_Controller::class, 'MonitorData']);
+Route::get('/backend/queue/base/lock', [Backend_Queue_Index_Controller::class, 'LockMonitor']);
+Route::get('/backend/queue/base/lock/data', [Backend_Queue_Index_Controller::class, 'LockMonitorData']);
+Route::post('/backend/queue/base/lock/unlock', [Backend_Queue_Index_Controller::class, 'UnlockCacheLock']);
+Route::post('/backend/queue/base/lock/database/unlock', [Backend_Queue_Index_Controller::class, 'UnlockDatabaseLock']);
 
 Route::prefix('backend/backup')
     ->middleware([

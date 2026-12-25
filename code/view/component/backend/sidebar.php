@@ -51,6 +51,27 @@ class sidebar
             <i class="fa-solid fa-list"></i>
             <span class="text">基本</span>
         </a>
+        <a class="nav-link" href="/backend/schedule/base/monitor">
+            <i class="fa-solid fa-clock"></i>
+            <span class="text">監視器</span>
+        </a>
+    </div>
+
+    <!-- 第一層 -->
+    <a class="nav-link menu-toggle">
+        <i class="fa-solid fa-layer-group"></i>
+        <span class="text">佇列</span>
+        <i class="menu-arrow fa-solid fa-chevron-right"></i>
+    </a>
+    <div class="submenu">
+        <a class="nav-link" href="/backend/queue/base/monitor">
+            <i class="fa-solid fa-clock"></i>
+            <span class="text">監視器</span>
+        </a>
+        <a class="nav-link" href="/backend/queue/base/lock">
+            <i class="fa-solid fa-lock"></i>
+            <span class="text">Job佇列鎖監視</span>
+        </a>
     </div>
 
     <!-- 第一層 -->

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Backend\Schedule;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Support\ScheduleCommandCatalog;
+use App\Support\ScheduleTiming;
+use App\Support\ScheduleRunHistory;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Artisan;
 
@@ -61,6 +63,37 @@ class Index_Controller extends \hahaha\base_ontroller
     }
 
     public function Create() { return view('backend.schedule.form', ['parameter' => $this->page('新增'), 'schedule' => null, 'catalog' => ScheduleCommandCatalog::all(), 'templates' => ScheduleCommandCatalog::templates()]); }
+
+    public function Monitor() {
+        return view('backend.schedule.monitor', ['parameter' => $this->page('監視器')]);
+    }
+
+    public function MonitorData(Request $request) {
+        $filters = $request->validate(['scope' => 'nullable|in:enabled,all', 'category' => 'nullable|string|max:100', 'name' => 'nullable|string|max:100']);
+        $category = trim($filters['category'] ?? '');
+        $name = trim($filters['name'] ?? '');
+        $now = now(config('app.schedule_timezone', config('app.timezone')));
+        $catalog = ScheduleCommandCatalog::all();
+        $allowed = config('schedule_base.allowed_commands', []);
+        $items = collect(is_file($this->path()) ? require $this->path() : [])
+            ->filter(fn ($item) => ($filters['scope'] ?? 'enabled') === 'all' || ($item['enabled'] ?? true))
+            ->filter(fn ($item) => $category === '' || mb_stripos($item['category'] ?? '', $category) !== false)
+            ->filter(fn ($item) => $name === '' || mb_stripos($item['name'] ?? '', $name) !== false)
+            ->sortBy('order')->values()->map(function ($item) use ($now, $catalog, $allowed) {
+                $command = $item['command'] ?? '';
+                $params = $item['command_parameters'] ?? [];
+                $last = ScheduleRunHistory::last((string) ($item['id'] ?? md5($command)));
+                $next = ScheduleTiming::next($item, $now);
+                $status = '等待排程服務';
+                if (!($item['enabled'] ?? true)) $status = '已停用，不會執行';
+                elseif (!$next) $status = '時間設定無效';
+                elseif ($item['locked'] ?? true) $status = '已鎖定，不會執行';
+                elseif (!in_array($command, $allowed, true)) $status = '命令未列入允許清單';
+                elseif (!is_array($params) || (isset($catalog[$command]) && ScheduleCommandCatalog::arguments($command, $params) === null) || (!isset($catalog[$command]) && $params)) $status = '命令參數設定無效';
+                return ['category' => $item['category'] ?? '', 'name' => $item['name'] ?? '', 'enabled' => $item['enabled'] ?? true, 'locked' => (bool) ($item['locked'] ?? true), 'last_status' => $last['status'] ?? null, 'eligible' => $status === '等待排程服務', 'next_at' => $next?->format(DATE_ATOM), 'next_display' => $next?->format('Y-m-d H:i:s'), 'status' => $status];
+            })->sortBy(fn ($item) => $item['next_at'] === null ? PHP_INT_MAX : strtotime($item['next_at']))->values();
+        return response()->json(['server_time' => $now->format('Y-m-d\TH:i:s.vP'), 'timezone' => $now->getTimezone()->getName(), 'items' => $items])->header('Cache-Control', 'no-store');
+    }
 
     public function Commands() {
         return response()->json(['commands' => ScheduleCommandCatalog::all(), 'templates' => ScheduleCommandCatalog::templates()])->header('Cache-Control', 'no-store');
@@ -149,9 +182,9 @@ class Index_Controller extends \hahaha\base_ontroller
         $data = $request->validate([
             'order' => 'required|integer|min:0|max:999999', 'category' => 'required|string|max:100',
             'name' => 'required|string|max:100', 'description' => 'nullable|string|max:1000',
-            'locked' => 'required|in:0,1', 'times' => 'required|array|min:1|max:30',
+            'locked' => 'required|in:0,1', 'enabled' => 'required|in:0,1', 'times' => 'required|array|min:1|max:30',
             'times.*.frequency' => 'required|in:minutes,hourly,daily,weekly,monthly',
-            'times.*.interval' => 'required_if:times.*.frequency,minutes|nullable|in:1,2,3,4,5,6,10,12,15,20,30',
+            'times.*.interval' => 'required_if:times.*.frequency,minutes|nullable|integer|between:1,60',
             'times.*.minutes' => ['required_if:times.*.frequency,hourly', 'nullable', 'string', 'max:179', function ($attribute, $value, $fail) {
                 if (!preg_match('/^\s*\d{1,2}(\s*[,，]\s*\d{1,2})*\s*$/u', $value)) { $fail('每小時的時間點請以逗號分隔 0 至 59 的分鐘數。'); return; }
                 foreach (preg_split('/\s*[,，]\s*/u', trim($value)) as $minute) {
@@ -172,6 +205,7 @@ class Index_Controller extends \hahaha\base_ontroller
         $data['command_parameters'] = array_filter($parameters, fn ($value) => $value !== null && $value !== '');
         $data['order'] = (int) $data['order'];
         $data['locked'] = $data['locked'] === '1';
+        $data['enabled'] = $data['enabled'] === '1';
         $data['description'] = $data['description'] ?? '';
         $data['times'] = array_values(array_map(function ($rule) {
             $fields = match ($rule['frequency']) {
@@ -189,10 +223,9 @@ class Index_Controller extends \hahaha\base_ontroller
         $data['id'] = $id ?? (string) Str::uuid();
         $this->mutate(function ($schedules) use ($data, $id) {
             if ($id !== null) {
-                foreach ($schedules as $key => $schedule) if ($schedule['id'] === $id) { $data['enabled'] = $schedule['enabled'] ?? true; $schedules[$key] = $data; return $schedules; }
+                foreach ($schedules as $key => $schedule) if ($schedule['id'] === $id) { $schedules[$key] = $data; return $schedules; }
                 abort(404);
             }
-            $data['enabled'] = true;
             $schedules[] = $data;
             return $schedules;
         });
