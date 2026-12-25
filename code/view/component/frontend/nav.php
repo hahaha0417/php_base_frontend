@@ -85,6 +85,14 @@ class nav
                     </li> -->
 
                     <li class="nav-item">
+                        <a class="nav-link" href="/home">新首頁</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/home/av">女優區</a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="nav-link" href="/about">關於哈哥</a>
                     </li>
 

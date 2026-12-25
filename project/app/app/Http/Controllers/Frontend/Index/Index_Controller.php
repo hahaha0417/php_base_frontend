@@ -4,6 +4,65 @@ namespace App\Http\Controllers\Frontend\Index;
 
 class Index_Controller extends \hahaha\base_ontroller
 {
+    private function actresses(): array
+    {
+        return ['明里紬', '冬月楓', '輝月あんり', '七沢みあ', '希咲那奈', '倉本蓳', '五十嵐清華', '白上咲花'];
+    }
+
+    private function actressPage(string $section)
+    {
+        $name = request()->query('name', '明里紬');
+        abort_unless(is_string($name) && in_array($name, $this->actresses(), true), 404);
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 女優'.($section === 'detail' ? '詳細介紹' : '輪播圖');
+        $parameter->is_static = false;
+
+        return view($section === 'gallery' ? 'frontend.index.av-girl-gallery' : 'frontend.index.av-girl-extra', ['parameter' => $parameter, 'actress' => $name, 'section' => $section, 'actresses' => $this->actresses()]);
+    }
+
+    public function AvGirlDetail()
+    {
+        return $this->actressPage('detail');
+    }
+
+    public function AvGirlGallery()
+    {
+        return $this->actressPage('gallery');
+    }
+
+    public function AvGirl()
+    {
+        $name = request()->query('name', '明里紬');
+        abort_unless(is_string($name) && in_array($name, $this->actresses(), true), 404);
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 女優介紹';
+        $parameter->is_static = false;
+
+        return view('frontend.index.av-girl', ['parameter' => $parameter, 'actress' => $name]);
+    }
+
+    public function Av()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 女優區';
+        $parameter->is_static = false;
+
+        return view('frontend.index.av', ['parameter' => $parameter, 'actresses' => $this->actresses()]);
+    }
+
+    public function Home()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 首頁';
+        $parameter->is_static = false;
+
+        return view('frontend.index.home', ['parameter' => $parameter]);
+    }
+
     public function Index()
     {
         $parameter = \hahaha\parameter::Instance();
