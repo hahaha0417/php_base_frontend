@@ -108,6 +108,30 @@ class Index_Controller extends \hahaha\base_ontroller
         return view('frontend.index.home', ['parameter' => $parameter]);
     }
 
+    public function Ticket()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 女優活動門票';
+        $parameter->is_static = false;
+
+        return response()
+            ->view('frontend.index.ticket', ['parameter' => $parameter])
+            ->header('Cache-Control', 'private, max-age=86400');
+    }
+
+    public function TicketShopcart()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 門票購物車';
+        $parameter->is_static = false;
+
+        return response()
+            ->view('frontend.index.ticket-shopcart', ['parameter' => $parameter])
+            ->header('Cache-Control', 'private, max-age=86400');
+    }
+
     public function Index()
     {
         $parameter = \hahaha\parameter::Instance();
