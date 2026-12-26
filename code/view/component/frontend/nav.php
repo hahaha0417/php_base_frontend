@@ -93,6 +93,10 @@ class nav
                     </li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="/product">產品</a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="nav-link" href="/about">關於哈哥</a>
                     </li>
 

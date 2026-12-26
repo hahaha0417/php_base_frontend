@@ -53,6 +53,51 @@ class Index_Controller extends \hahaha\base_ontroller
         return view('frontend.index.av', ['parameter' => $parameter, 'actresses' => $this->actresses()]);
     }
 
+    private function productDemo(string $section)
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 產品';
+        $parameter->is_static = false;
+
+        return view('frontend.index.product-demo', ['parameter' => $parameter, 'section' => $section]);
+    }
+
+    public function ProductClass1()
+    {
+        return $this->productDemo('class1');
+    }
+
+    public function ProductClass2()
+    {
+        return $this->productDemo('class2');
+    }
+
+    public function ProductDetail()
+    {
+        return $this->productDemo('product');
+    }
+
+    public function ProductMedia()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 產品媒體區';
+        $parameter->is_static = false;
+
+        return view('frontend.index.product-media', ['parameter' => $parameter]);
+    }
+
+    public function Product()
+    {
+        $parameter = \hahaha\parameter::Instance();
+        $parameter->page = new \StdClass;
+        $parameter->page->title = 'hahaha | 產品';
+        $parameter->is_static = false;
+
+        return view('frontend.index.product', ['parameter' => $parameter]);
+    }
+
     public function Home()
     {
         $parameter = \hahaha\parameter::Instance();

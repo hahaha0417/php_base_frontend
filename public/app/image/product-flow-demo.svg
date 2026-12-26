@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="title desc">
+  <title id="title">Flow 專案管理工具示範畫面</title>
+  <desc id="desc">深色介面的專案看板，展示工作項目與進度。</desc>
+  <rect width="960" height="720" rx="28" fill="#242429"/>
+  <rect x="34" y="34" width="892" height="652" rx="18" fill="#151619" stroke="#554b3c" stroke-width="2"/>
+  <rect x="34" y="34" width="185" height="652" rx="18" fill="#1d1e22"/>
+  <text x="68" y="94" fill="#e0c395" font-family="sans-serif" font-size="28" font-weight="bold">flow.</text>
+  <rect x="58" y="145" width="138" height="38" rx="8" fill="#39342f"/>
+  <text x="76" y="170" fill="#e9d5b1" font-family="sans-serif" font-size="14">OVERVIEW</text>
+  <text x="76" y="225" fill="#a9a6a2" font-family="sans-serif" font-size="14">PROJECTS</text>
+  <text x="76" y="272" fill="#a9a6a2" font-family="sans-serif" font-size="14">TEAM</text>
+  <text x="257" y="98" fill="#f5f2ec" font-family="sans-serif" font-size="30" font-weight="bold">Project overview</text>
+  <text x="257" y="132" fill="#aaa7a1" font-family="sans-serif" font-size="15">A clearer way to work together</text>
+  <rect x="257" y="177" width="191" height="105" rx="12" fill="#292a2e"/>
+  <rect x="467" y="177" width="191" height="105" rx="12" fill="#292a2e"/>
+  <rect x="677" y="177" width="191" height="105" rx="12" fill="#292a2e"/>
+  <text x="278" y="211" fill="#b1aaa0" font-family="sans-serif" font-size="13">TASKS</text><text x="278" y="255" fill="#f4eee4" font-family="sans-serif" font-size="30">24</text>
+  <text x="488" y="211" fill="#b1aaa0" font-family="sans-serif" font-size="13">IN PROGRESS</text><text x="488" y="255" fill="#f4eee4" font-family="sans-serif" font-size="30">08</text>
+  <text x="698" y="211" fill="#b1aaa0" font-family="sans-serif" font-size="13">COMPLETED</text><text x="698" y="255" fill="#f4eee4" font-family="sans-serif" font-size="30">16</text>
+  <text x="257" y="343" fill="#f5f2ec" font-family="sans-serif" font-size="20">Current tasks</text>
+  <g fill="#292a2e"><rect x="257" y="365" width="611" height="67" rx="10"/><rect x="257" y="446" width="611" height="67" rx="10"/><rect x="257" y="527" width="611" height="67" rx="10"/></g>
+  <g fill="#d3b27b"><circle cx="288" cy="398" r="7"/><circle cx="288" cy="479" r="7"/><circle cx="288" cy="560" r="7"/></g>
+  <g fill="#e8e3db" font-family="sans-serif" font-size="16"><text x="311" y="404">Plan the next milestone</text><text x="311" y="485">Review the design</text><text x="311" y="566">Share team updates</text></g>
+  <g fill="#77736c"><rect x="698" y="392" width="135" height="8" rx="4"/><rect x="698" y="473" width="135" height="8" rx="4"/><rect x="698" y="554" width="135" height="8" rx="4"/></g>
+  <g fill="#d3b27b"><rect x="698" y="392" width="96" height="8" rx="4"/><rect x="698" y="473" width="67" height="8" rx="4"/><rect x="698" y="554" width="113" height="8" rx="4"/></g>
+</svg>

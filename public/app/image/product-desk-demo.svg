@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Desk 桌面配件組示範插圖</title>
+  <rect width="800" height="600" fill="#302b28"/>
+  <circle cx="400" cy="300" r="210" fill="#423b34"/>
+  <rect x="125" y="312" width="420" height="132" rx="20" fill="#b6a78f"/>
+  <g fill="#ded2c0"><rect x="148" y="335" width="45" height="30" rx="5"/><rect x="203" y="335" width="45" height="30" rx="5"/><rect x="258" y="335" width="45" height="30" rx="5"/><rect x="313" y="335" width="45" height="30" rx="5"/><rect x="368" y="335" width="45" height="30" rx="5"/><rect x="423" y="335" width="45" height="30" rx="5"/><rect x="478" y="335" width="45" height="30" rx="5"/><rect x="148" y="376" width="65" height="35" rx="5"/><rect x="223" y="376" width="215" height="35" rx="5"/><rect x="448" y="376" width="75" height="35" rx="5"/></g>
+  <rect x="585" y="295" width="90" height="145" rx="45" fill="#c5b79f"/><path d="M630 306v40" stroke="#6e6254" stroke-width="4"/>
+  <rect x="245" y="178" width="180" height="95" rx="8" fill="#a78b69"/><path d="M267 208h136M267 227h100M267 246h120" stroke="#e4d1ad" stroke-width="6" stroke-linecap="round"/>
+</svg>

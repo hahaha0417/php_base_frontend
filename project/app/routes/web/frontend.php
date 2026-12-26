@@ -30,6 +30,11 @@ Route::prefix('')
     ])->group(function () {
     Route::get('/', [Frontend_Index_Index_Controller::class, "Index"]);
     Route::get('/home', [Frontend_Index_Index_Controller::class, "Home"]);
+    Route::get('/product', [Frontend_Index_Index_Controller::class, 'Product']);
+    Route::get('/product/class1', [Frontend_Index_Index_Controller::class, 'ProductClass1']);
+    Route::get('/product/class1/class2', [Frontend_Index_Index_Controller::class, 'ProductClass2']);
+    Route::get('/product/class1/class2/product', [Frontend_Index_Index_Controller::class, 'ProductDetail']);
+    Route::get('/product/class1/class2/product/media', [Frontend_Index_Index_Controller::class, 'ProductMedia']);
     Route::get('/home/av', [Frontend_Index_Index_Controller::class, "Av"]);
     Route::get('/home/av/girl', [Frontend_Index_Index_Controller::class, "AvGirl"]);
     Route::get('/av/girl/detail', [Frontend_Index_Index_Controller::class, 'AvGirlDetail']);

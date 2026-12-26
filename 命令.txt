@@ -7,6 +7,16 @@ php artisan app:hahaha-cache-node-project-analysis --output-dir=./.cache
 php artisan app:hahaha-cache-work-target-analysis --output-dir=./.cache
 php artisan l_lib:db:hahaha_command_db_table_enum_generate
 
+---------------------------------------------------------------
+請先讀取以下專案快取，作為本次工作的背景：
 
-讀取 project\app\.cache\project-analysis.md app專案快取
-對應 http://127.0.0.1:8090/
+- project/app/.cache/project-analysis.md
+- project/app/.cache/work-target-analysis.md
+- 如需查看頁面節點，再讀取 project/app/.cache/page-node-analysis.md
+
+project/app 對應的網站是 http://127.0.0.1:8090/。
+
+請先根據快取定位相關路由、控制器、視圖和測試，再閱讀實際程式碼、完成修改並進行適當驗證。快取可能不是最新狀態，請以目前的程式碼為準。
+---------------------------------------------------------------
+
+這頁下過的命令 幫我蒐集 給我一個清單

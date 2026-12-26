@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Move 輕巧筆電示範插圖</title>
+  <rect width="800" height="600" fill="#20272b"/>
+  <circle cx="400" cy="287" r="210" fill="#2d3a3e"/>
+  <rect x="188" y="135" width="424" height="290" rx="18" fill="#a5adae"/>
+  <rect x="201" y="148" width="398" height="263" rx="9" fill="#1b222a"/>
+  <path d="M201 336 320 225l75 68 70-96 134 129v85H201z" fill="#789493"/>
+  <path d="M201 369 351 254l119 104 64-58 65 55v56H201z" fill="#4b6b6b"/>
+  <path d="M161 427h478l43 42c4 5 0 14-8 14H126c-8 0-12-9-7-14z" fill="#c5ccca"/>
+  <path d="M335 428h130l-12 13H347z" fill="#8e9898"/>
+</svg>
