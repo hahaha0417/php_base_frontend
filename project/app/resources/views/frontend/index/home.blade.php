@@ -12,7 +12,10 @@
     .home-hero p { color: #ddd6cd; line-height: 1.9; max-width: 440px; }
     .home-link { display: inline-block; margin-top: 18px; padding: 13px 24px; border: 1px solid #d8b77b; color: #ead3a8; text-decoration: none; }
     .home-link:hover { background: #d8b77b; color: #111; }
-    .home-section { padding: 78px 0; }
+    .home-section { position: relative; overflow: hidden; padding: 78px 0; }
+    .home-section .home-inner { position: relative; z-index: 1; }
+    #featured { background-image: radial-gradient(circle at 1px 1px, rgba(216,183,123,.17) 1px, transparent 1.5px); background-size: 24px 24px; }
+    #featured::before { content: ''; position: absolute; width: 330px; height: 330px; right: -100px; top: -115px; border: 1px solid rgba(216,183,123,.18); border-radius: 50%; box-shadow: 0 0 0 35px rgba(216,183,123,.025), 0 0 0 70px rgba(216,183,123,.025); pointer-events: none; }
     .home-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
     .home-heading h2, .home-today h2 { font-size: clamp(28px, 4vw, 40px); margin: 10px 0; }
     .home-heading p, .home-today p { color: #aaa5a0; line-height: 1.9; margin: 0; }
@@ -23,12 +26,14 @@
     .home-card { scroll-snap-align: start; min-width: 0; }
     .home-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; background: #242326; }
     .home-card span { display: block; padding: 15px 0; font-size: 17px; }
-    .home-today { background: #1b1a1a; }
+    .home-today { background: #1b1a1a; background-image: repeating-linear-gradient(135deg, transparent 0, transparent 36px, rgba(216,183,123,.035) 37px, transparent 38px); }
+    .home-today::after { content: '✦'; position: absolute; top: 40px; right: 8%; color: rgba(216,183,123,.2); font-size: clamp(80px, 13vw, 180px); line-height: 1; pointer-events: none; }
     .home-today-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #45403a; border: 1px solid #45403a; }
     .home-today-block { background: #1b1a1a; padding: clamp(28px, 5vw, 65px); }
     .home-today-block h3 { font-size: 23px; margin: 18px 0; }
     .home-today-intro { max-width: 600px; margin-bottom: 32px !important; }
-    .home-coupon { background: #211d19; }
+    .home-coupon { background: #211d19; background-image: radial-gradient(ellipse at 85% 55%, rgba(216,183,123,.12), transparent 43%); }
+    .home-coupon::after { content: ''; position: absolute; width: 260px; height: 160px; right: 10%; top: 50%; transform: translateY(-50%) rotate(-12deg); border: 1px solid rgba(216,183,123,.18); border-radius: 18px; box-shadow: 18px 18px 0 -1px #211d19, 18px 18px 0 0 rgba(216,183,123,.12); pointer-events: none; }
     .home-coupon p { color: #aaa5a0; line-height: 1.9; max-width: 600px; }
     @media (max-width: 768px) { .home-hero { min-height: 500px; } .home-track { grid-auto-columns: calc((100% - 20px) / 2); } .home-today-grid { grid-template-columns: 1fr; } .home-section { padding: 55px 0; } }
     @media (prefers-reduced-motion: reduce) { .home-track { scroll-behavior: auto; } }
